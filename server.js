@@ -2,7 +2,7 @@ import http from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { existsSync, readFileSync } from 'node:fs'
 import { extname } from 'node:path'
-import { extract, AppError, MAX_INPUT_CHARS } from './lib/extract.js'
+import { extract, AppError, MAX_INPUT_CHARS } from './extract.js'
 
 function loadDotEnv() {
   if (!existsSync('.env')) return
