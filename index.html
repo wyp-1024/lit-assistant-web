@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="输入英文论文或研究资料，提取研究方法、实验条件与结论，并保留原文出处。"
+    />
+    <title>英文文献与知识助手</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="英文文献与知识助手首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" role="img">
+              <defs>
+                <linearGradient id="brand-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1B6A78" />
+                  <stop offset="1" stop-color="#173E67" />
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="58" height="58" rx="17" fill="url(#brand-bg)" />
+              <path
+                d="M14 22.5c6.2-2.3 11.7-1.5 18 1.7 6.3-3.2 11.8-4 18-1.7v22.1c-6.2-2.3-11.7-1.5-18 1.7-6.3-3.2-11.8-4-18-1.7V22.5Z"
+                fill="#F2FAFA"
+              />
+              <path d="M32 24.2v22.1" stroke="#8FBCC2" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="45.6" cy="43.4" r="6.6" fill="#F3C969" stroke="#123C4C" stroke-width="1.6" />
+              <path d="m50.4 48.3 4.1 4.1" stroke="#123C4C" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>英文文献与知识助手</strong>
+            <small>Literature extraction</small>
+          </span>
+        </a>
+        <div class="header-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          公共网页版
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-kicker">READ · EXTRACT · TRACE</div>
+        <h1>把一篇英文论文，<br class="mobile-break" />读成一张研究地图。</h1>
+        <p>输入指定论文或资料，提取研究方法、实验条件与结论，保留原文出处。</p>
+      </section>
+
+      <main class="layout">
+        <section class="panel input-panel" aria-labelledby="input-title">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">输入材料</div>
+              <h2 id="input-title">论文全文、摘要或研究笔记</h2>
+            </div>
+            <button type="button" class="text-button" id="clear-btn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 7h14M9 7V5h6v2M7.5 7l.8 12h7.4l.8-12M10 10.5v5M14 10.5v5" />
+              </svg>
+              清空
+            </button>
+          </div>
+
+          <label class="sr-only" for="paper-input">粘贴英文论文或研究资料</label>
+          <textarea
+            id="paper-input"
+            maxlength="20000"
+            spellcheck="false"
+            placeholder="粘贴英文论文、摘要、方法部分或研究资料……"
+          ></textarea>
+
+          <div class="input-meta">
+            <span id="char-count">0 / 20000 字符</span>
+            <div class="input-tools">
+              <button type="button" class="text-button" id="sample-btn">试用示例</button>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <span>Ctrl / ⌘ + Enter 提交</span>
+            </div>
+          </div>
+
+          <button type="button" class="primary-button" id="extract-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="spark-icon">
+              <path d="M12 3.5 13.8 9l5.2 1.8-5.2 1.8L12 18l-1.8-5.4L5 10.8 10.2 9 12 3.5Z" />
+              <path d="M19 3v4M21 5h-4M5 17v3M6.5 18.5h-3" />
+            </svg>
+            <span id="extract-label">提取研究要点</span>
+          </button>
+
+          <div class="notice" id="notice" hidden></div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-head result-head">
+            <div>
+              <div class="eyebrow">提取结果</div>
+              <h2 id="result-title">结构化阅读笔记</h2>
+            </div>
+            <div class="result-actions">
+              <span class="result-count" id="result-count" hidden></span>
+              <button type="button" class="text-button" id="copy-btn" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+                  <path d="M15.5 6.5v-1a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1" />
+                </svg>
+                <span id="copy-label">复制结果</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="result-body" aria-live="polite">
+            <div class="empty-state" id="result-empty">
+              <div class="empty-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <path
+                    d="M13 20c6.3-2.3 12-1.5 19 1.8 7-3.3 12.7-4.1 19-1.8v25.4c-6.3-2.3-12-1.5-19 1.8-7-3.3-12.7-4.1-19-1.8V20Z"
+                  />
+                  <path d="M32 22v24" />
+                  <circle cx="43" cy="41" r="7" />
+                  <path d="m48.2 46.2 4.3 4.3" />
+                </svg>
+              </div>
+              <h3>从一篇论文开始</h3>
+              <p>粘贴文本后，助手会整理研究方法、实验条件与结论，并为每一项附上原文出处。</p>
+              <span class="empty-hint"><span class="status-dot"></span>仅依据你提供的文本，不补写外部信息</span>
+            </div>
+
+            <div class="loading-state" id="result-loading" hidden>
+              <div class="loading-head">
+                <span class="spinner" aria-hidden="true"></span>
+                <h3>正在梳理研究脉络</h3>
+              </div>
+              <p>识别研究设计、实验条件与结论，并回到原文核对出处……</p>
+              <div class="skeleton" aria-hidden="true">
+                <span style="width: 86%"></span>
+                <span style="width: 72%"></span>
+                <span style="width: 93%"></span>
+                <span style="width: 61%"></span>
+              </div>
+            </div>
+
+            <div class="error-state" id="result-error" hidden>
+              <div class="error-mark" aria-hidden="true">!</div>
+              <h3>提取失败</h3>
+              <p id="error-message"></p>
+              <button type="button" class="secondary-button" id="retry-btn">重试</button>
+            </div>
+
+            <div id="result-content" hidden></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>LIT / 01</span>
+        <p>
+          文本会发送至服务端配置的模型进行分析；结果仅基于你提供的文本生成，
+          引文、页码与章节请以原文为准。
+        </p>
+      </footer>
+    </div>
+
+    <noscript>这个页面需要启用 JavaScript 才能使用。</noscript>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

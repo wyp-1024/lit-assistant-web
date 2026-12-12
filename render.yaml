@@ -1,0 +1,17 @@
+# Render Blueprint
+# This starts in demo mode so the site works without an API key.
+# After deployment, add LLM_API_KEY and set MOCK_MODE=0 to use the real model.
+services:
+  - type: web
+    name: lit-assistant-web
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://api.deepseek.com
+      - key: LLM_MODEL
+        value: deepseek-chat
+      - key: MOCK_MODE
+        value: "1"

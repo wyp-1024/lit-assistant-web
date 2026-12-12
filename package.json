@@ -1,0 +1,14 @@
+{
+  "name": "lit-assistant-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small public web app for extracting research methods, experimental conditions, and conclusions from English papers.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
